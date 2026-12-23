@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Obatiment — Trouvez votre artisan</title>
+<style>
+:root{--gold:#d6ad55;--gold2:#f0d48d;--ink:#111;--panel:#1b1b1b;--muted:#a9a9a9;--line:#343434;--bg:#101010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit}.top{position:sticky;top:0;z-index:5;background:#111e;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:23px}.brand span{display:block;font-size:10px;letter-spacing:3px;color:#eee;font-weight:500}
+nav{display:flex;gap:10px;flex-wrap:wrap}button,.btn{border:1px solid var(--gold);background:var(--gold);color:#17130b;padding:11px 16px;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:transparent;color:var(--gold)}button:hover,.btn:hover{filter:brightness(1.1)}
+main{max-width:1120px;margin:auto;padding:28px 22px 60px}
+.hero{padding:50px 34px;border:1px solid #4a3b1c;border-radius:18px;background:radial-gradient(circle at 85% 10%,#4b391b 0,transparent 35%),linear-gradient(135deg,#222,#101010);margin-bottom:25px}
+.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:12px 0}h2{font-size:25px;margin:0 0 15px;color:var(--gold2)}h3{margin:0 0 7px}
+.hero p{color:#d1cec6;max-width:650px}.section{margin-top:30px}.searchbox,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.searchgrid{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:8px;border:1px solid #484848;background:#111;color:#fff;font:inherit}
+label{display:block;color:#ddd;font-size:13px;font-weight:bold;margin:0 0 6px}
+.field{margin-bottom:14px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{display:flex;flex-direction:column;gap:9px}.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#3a2c13;color:var(--gold2);font-size:22px;font-weight:bold}
+.cardtop{display:flex;align-items:center;gap:12px}.tag{display:inline-block;border:1px solid #665126;color:var(--gold2);border-radius:20px;padding:3px 9px;font-size:12px;width:max-content}
+.meta{color:#c1beb7;font-size:14px}.card .btn{margin-top:auto;text-align:center}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #555;border-radius:12px;grid-column:1/-1}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}
+.notice{background:#292315;border:1px solid #665126;color:#f1dfb8;padding:13px;border-radius:9px;font-size:13px;margin:14px 0}
+.success{display:none;background:#183322;border:1px solid #39754e;padding:12px;border-radius:8px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#aaa;font-size:13px}
+@media(max-width:760px){.searchgrid,.grid,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding:32px 22px}.nav{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+  <div class="brand">OBATIMENT<span>LES ARTISANS DU BÂTIMENT, EN UN CLIC</span></div>
+  <nav><a class="btn secondary" href="#annuaire">Trouver un artisan</a><a class="btn" href="#inscription">Espace artisan</a></nav>
+</div></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">La plateforme des professionnels du bâtiment</div>
+  <h1>Trouvez le bon artisan,<br><span style="color:var(--gold)">près de chez vous.</span></h1>
+  <p>Plombier, électricien, maçon, peintre ou menuisier : recherchez un professionnel par métier et par localité, puis contactez-le directement.</p>
+  <a class="btn" href="#annuaire">Rechercher un artisan</a>
+</section>
+
+<section id="annuaire" class="section">
+  <h2>Rechercher un artisan</h2>
+  <div class="searchbox">
+    <div class="searchgrid">
+      <div><label for="q">Métier ou mot-clé</label><input id="q" placeholder="Ex. plombier, peinture, dépannage…"></div>
+      <div><label for="place">Ville, quartier ou village</label><input id="place" placeholder="Ex. Abidjan, Yopougon…"></div>
+      <div style="align-self:end"><button id="searchBtn">Rechercher</button></div>
+    </div>
+  </div>
+  <div class="section" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0">Artisans disponibles</h2><span class="meta" id="count"></span>
+  </div>
+  <div id="results" class="grid" style="margin-top:14px"></div>
+</section>
+
+<section id="inscription" class="section panel">
+  <div class="eyebrow">Espace membres</div>
+  <h2>Inscription des artisans</h2>
+  <p class="meta">Présentez votre activité pour être visible dans l'annuaire Obatiment.</p>
+  <form id="artisanForm">
+    <div class="formgrid">
+      <div class="field"><label for="name">Nom et prénoms *</label><input id="name" required placeholder="Votre nom complet"></div>
+      <div class="field"><label for="phone">Téléphone / WhatsApp *</label><input id="phone" required type="tel" placeholder="+225…"></div>
+      <div class="field"><label for="trade">Métier *</label><select id="trade" required><option value="">Choisir un métier</option><option>Plombier</option><option>Électricien</option><option>Maçon</option><option>Menuisier</option><option>Peintre en bâtiment</option><option>Carreleur</option><option>Charpentier</option><option>Soudeur</option><option>Vitrier</option><option>Climaticien</option><option>Technicien de maintenance</option><option>Autre artisan</option></select></div>
+      <div class="field"><label for="experience">Années d'expérience *</label><input id="experience" type="number" min="0" max="70" required placeholder="Ex. 5"></div>
+      <div class="field"><label for="city">Ville *</label><input id="city" required placeholder="Ex. Abidjan"></div>
+      <div class="field"><label for="area">Quartier, village ou sous-préfecture</label><input id="area" placeholder="Ex. Cocody Angré"></div>
+      <div class="field wide"><label for="skills">Spécialités et description</label><textarea id="skills" rows="3" placeholder="Décrivez vos services, vos compétences et vos disponibilités…"></textarea></div>
+      <div class="field"><label for="photo">Photo de profil (facultatif)</label><input id="photo" type="file" accept="image/*"><div class="hint">Prototype : la photo n'est pas envoyée ni enregistrée.</div></div>
+      <div class="field"><label for="document">Document administratif (facultatif)</label><input id="document" type="file" accept="image/*,.pdf"><div class="hint">CNI, passeport, attestation ou justificatif.</div></div>
+      <div class="field wide"><label><input id="consent" type="checkbox" required style="width:auto;margin-right:8px">J'accepte que mes coordonnées professionnelles soient affichées dans l'annuaire public et que mes documents soient vérifiés de manière confidentielle.</label></div>
+    </div>
+    <div class="notice"><strong>Confidentialité :</strong> cette démonstration ne téléverse aucun fichier. Ne sélectionnez pas de vraie pièce d'identité pour un test. Dans la version en ligne, les documents devront être transmis vers un espace privé sécurisé, jamais affichés publiquement, et accessibles uniquement aux administrateurs autorisés.</div>
+    <button type="submit">Créer mon profil artisan</button>
+    <div id="success" class="success" role="status"></div>
+  </form>
+</section>
+<section class="section">
+  <div class="notice"><strong>À savoir :</strong> cette première version est une maquette fonctionnelle dans votre navigateur. Les profils créés sont enregistrés localement sur cet appareil. Pour une vraie application multi-utilisateurs, il faudra connecter une base de données, des comptes sécurisés, un espace administrateur, la validation des artisans et un système de paiement.</div>
+</section>
+</main>
+<footer>© 2026 Obatiment — Tous les artisans du bâtiment à portée de main.</footer>
+<script>
+const demo = [
+ {name:"Kouassi Jean",trade:"Plombier",experience:8,city:"Abidjan",area:"Yopougon",phone:"+225 07 00 00 00 01",skills:"Installation sanitaire, fuite d'eau et dépannage."},
+ {name:"Traoré Ibrahim",trade:"Électricien",experience:6,city:"Abidjan",area:"Cocody",phone:"+225 07 00 00 00 02",skills:"Installation électrique et dépannage."},
+ {name:"N'Guessan Paul",trade:"Maçon",experience:12,city:"Grand-Bassam",area:"Mockeyville",phone:"+225 07 00 00 00 03",skills:"Construction, rénovation et finitions."}
+];
+const getArtisans=()=>{try{return JSON.parse(localStorage.getItem("obatiment_artisans")||"[]")}catch{return []}};
+let artisans=[...demo,...getArtisans()];
+const results=document.getElementById("results");
+function render(){
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ const p=document.getElementById("place").value.trim().toLowerCase();
+ const filtered=artisans.filter(a=>(!q||[a.trade,a.name,a.skills].join(" ").toLowerCase().includes(q))&&(!p||[a.city,a.area].join(" ").toLowerCase().includes(p)));
+ document.getElementById("count").textContent=filtered.length+" résultat(s)";
+ results.innerHTML="";
+ if(!filtered.length){results.innerHTML='<div class="empty">Aucun artisan trouvé. Essayez un autre métier ou une autre localité.</div>';return}
+ filtered.forEach(a=>{
+  const initials=(a.name||"A").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="cardtop";
+  const av=document.createElement("div");av.className="avatar";av.textContent=initials;
+  const info=document.createElement("div");const nm=document.createElement("h3");nm.textContent=a.name;const tr=document.createElement("div");tr.className="tag";tr.textContent=a.trade;info.append(nm,tr);top.append(av,info);
+  const loc=document.createElement("div");loc.className="meta";loc.textContent="📍 "+[a.area,a.city].filter(Boolean).join(", ");
+  const exp=document.createElement("div");exp.className="meta";exp.textContent="Expérience : "+a.experience+" an(s)";
+  const desc=document.createElement("p");desc.className="meta";desc.textContent=a.skills||"Profil artisan Obatiment.";
+  const link=document.createElement("a");link.className="btn";link.textContent="Contacter sur WhatsApp";link.href="https://wa.me/"+(a.phone||"").replace(/\D/g,"");link.target="_blank";link.rel="noopener";
+  card.append(top,loc,exp,desc,link);results.append(card);
+ });
+}
+document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("place").addEventListener("input",render);
+document.getElementById("artisanForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const a={name:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),trade:document.getElementById("trade").value,experience:Number(document.getElementById("experience").value),city:document.getElementById("city").value.trim(),area:document.getElementById("area").value.trim(),skills:document.getElementById("skills").value.trim()};
+ const saved=getArtisans();saved.push(a);localStorage.setItem("obatiment_artisans",JSON.stringify(saved));artisans=[...demo,...saved];
+ const msg=document.getElementById("success");msg.textContent="Profil de démonstration créé sur cet appareil. Dans cette maquette, il n'est pas encore publié sur un serveur et aucun document n'a été téléversé.";msg.style.display="block";
+ e.target.reset();render();msg.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+render();
+</script>
+</body>
+</html>
