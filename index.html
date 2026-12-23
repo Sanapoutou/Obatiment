@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBATIMENT — Services du bâtiment</title>
+  <meta name="description" content="Trouvez facilement des artisans du bâtiment près de chez vous avec OBATIMENT.">
+  <style>
+    :root{--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d6ad55;--gold2:#f3d58d;--text:#f7f4ec;--muted:#b8b2a5;--line:#393326;--danger:#ff9a9a;--ok:#a8e2b5}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b0d 0,#090909 48%);color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
+    header{padding:28px 18px 22px;text-align:center;border-bottom:1px solid var(--line)}
+    .brand{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:3px;color:var(--gold2);text-shadow:0 0 18px #c18b2b55}
+    .subtitle{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:bold}
+    .slogan{color:var(--muted);margin:12px 0 0}
+    main{width:min(1050px,92%);margin:28px auto 60px}
+    h2{color:var(--gold2);font-size:22px;margin:0 0 14px}
+    .intro{text-align:center;margin:0 auto 28px;max-width:720px;color:var(--muted)}
+    .panel{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0008}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    label{display:block;color:var(--gold2);font-size:14px;margin:0 0 6px}
+    input,select,textarea{width:100%;padding:12px 13px;border:1px solid #51452c;border-radius:9px;background:#0c0c0c;color:var(--text);font:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    textarea{min-height:100px;resize:vertical}
+    button{border:0;border-radius:9px;padding:12px 18px;background:linear-gradient(135deg,#f0d48e,#bd8c32);color:#17120a;font-weight:800;cursor:pointer;margin:12px 8px 0 0}
+    button.secondary{background:#29251c;color:var(--gold2);border:1px solid var(--line)}
+    button:disabled{opacity:.55;cursor:wait}
+    .help,.muted{color:var(--muted);font-size:13px}
+    .message{padding:11px 13px;border-radius:8px;margin:12px 0;display:none;background:#282317;color:var(--gold2);white-space:pre-wrap}
+    .message.show{display:block}.message.error{color:var(--danger);background:#301919}.message.success{color:var(--ok);background:#14251a}
+    .artisan{border:1px solid var(--line);border-radius:12px;padding:16px;background:#101010}
+    .artisan h3{margin:0 0 5px;color:var(--gold2)}.tag{display:inline-block;border:1px solid #69552c;color:var(--gold2);border-radius:20px;padding:3px 9px;font-size:12px;margin:3px 0 8px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .hidden{display:none!important}
+    footer{text-align:center;color:#8f887a;border-top:1px solid var(--line);padding:24px 12px;font-size:13px}
+    a{color:var(--gold2)}
+    @media(max-width:600px){.panel{padding:16px}button{width:100%;margin-right:0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">OBATIMENT</div>
+  <div class="subtitle">SERVICES DU BÂTIMENT</div>
+  <p class="slogan">Tous les artisans à portée de main.</p>
+</header>
+<main>
+  <p class="intro">Trouvez un professionnel du bâtiment près de chez vous, ou inscrivez-vous pour proposer vos services.</p>
+
+  <section class="panel">
+    <h2>Rechercher un artisan</h2>
+    <div class="grid">
+      <div><label for="searchTrade">Métier</label><select id="searchTrade"><option value="">Tous les métiers</option><option>Maçon</option><option>Plombier</option><option>Électricien</option><option>Menuisier</option><option>Peintre</option><option>Carreleur</option><option>Charpentier</option><option>Couvreur</option><option>Climatisation</option><option>Autre</option></select></div>
+      <div><label for="searchCity">Ville / localité</label><input id="searchCity" placeholder="Ex. Abidjan, Bouaké..."></div>
+    </div>
+    <button id="searchBtn">Rechercher</button>
+    <div id="searchMessage" class="message"></div>
+    <div id="results" class="grid" style="margin-top:16px"></div>
+    <p class="help">Seuls les profils validés sont visibles dans les résultats.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Espace artisan</h2>
+    <div id="authArea">
+      <p class="muted">Créez un compte ou connectez-vous pour enregistrer votre profil professionnel.</p>
+      <div class="grid">
+        <div><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+        <div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum"></div>
+      </div>
+      <button id="signupBtn">Créer mon compte</button>
+      <button id="loginBtn" class="secondary">Me connecter</button>
+      <div id="authMessage" class="message"></div>
+    </div>
+    <div id="memberArea" class="hidden">
+      <div class="row"><p id="signedInAs" class="muted"></p><button id="logoutBtn" class="secondary">Déconnexion</button></div>
+      <h3 style="color:var(--gold2)">Mon profil professionnel</h3>
+      <div class="grid">
+        <div><label for="fullName">Nom et prénom</label><input id="fullName" autocomplete="name"></div>
+        <div><label for="phone">Téléphone / WhatsApp</label><input id="phone" type="tel" placeholder="+225 ..."></div>
+        <div><label for="trade">Métier</label><select id="trade"><option value="">Choisir un métier</option><option>Maçon</option><option>Plombier</option><option>Électricien</option><option>Menuisier</option><option>Peintre</option><option>Carreleur</option><option>Charpentier</option><option>Couvreur</option><option>Climatisation</option><option>Autre</option></select></div>
+        <div><label for="experience">Années d'expérience</label><input id="experience" type="number" min="0" max="60" value="0"></div>
+        <div><label for="city">Ville</label><input id="city" placeholder="Ex. Abidjan"></div>
+        <div><label for="neighborhood">Quartier / village</label><input id="neighborhood"></div>
+      </div>
+      <div style="margin-top:14px"><label for="bio">Description de vos compétences et services</label><textarea id="bio" placeholder="Décrivez votre expérience et les travaux que vous réalisez..."></textarea></div>
+      <button id="saveProfileBtn">Enregistrer mon profil</button>
+      <div id="profileMessage" class="message"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <h3 style="color:var(--gold2)">Mes documents administratifs</h3>
+      <p class="help">Déposez une pièce d'identité, un passeport, une attestation ou un autre justificatif. Les fichiers sont stockés dans un espace privé et ne sont pas affichés publiquement. Formats acceptés : JPG, PNG ou PDF, 10 Mo maximum.</p>
+      <div class="grid">
+        <div><label for="documentType">Type de document</label><select id="documentType"><option value="identity_card">Carte nationale d'identité</option><option value="passport">Passeport</option><option value="certificate">Attestation / certificat</option><option value="other">Autre justificatif</option></select></div>
+        <div><label for="documentFile">Choisir un fichier</label><input id="documentFile" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"></div>
+      </div>
+      <button id="uploadDocBtn">Envoyer mon document</button>
+      <div id="documentMessage" class="message"></div>
+      <p class="help">La validation des profils et l'accès administrateur seront ajoutés dans une prochaine étape sécurisée.</p>
+    </div>
+  </section>
+</main>
+<footer>© 2026 OBATIMENT — SERVICES DU BÂTIMENT</footer>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  // Ces deux valeurs sont publiques et prévues pour être utilisées dans le navigateur.
+  const SUPABASE_URL = 'https://dmywrdxjesrxpyuqqswq.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xpYoADOOlBp0R2jdR8aHKw_BvbdgGzt';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  function show(id, text, type='') {
+    const el = $(id); el.textContent = text; el.className = 'message show' + (type ? ' ' + type : '');
+  }
+  function hide(id) { $(id).className = 'message'; }
+  function setBusy(button, busy, label) { button.disabled = busy; if (busy) { button.dataset.old = button.textContent; button.textContent = label; } else { button.textContent = button.dataset.old || button.textContent; } }
+
+  async function refreshSession() {
+    const { data: { session } } = await supabase.auth.getSession();
+    $('authArea').classList.toggle('hidden', !!session);
+    $('memberArea').classList.toggle('hidden', !session);
+    if (session) {
+      $('signedInAs').textContent = 'Connecté : ' + (session.user.email || '');
+      const { data } = await supabase.from('artisans').select('*').eq('id', session.user.id).maybeSingle();
+      if (data) {
+        $('fullName').value = data.full_name || '';
+        $('phone').value = data.phone || '';
+        $('trade').value = data.trade || '';
+        $('experience').value = data.experience_years ?? 0;
+        $('city').value = data.city || '';
+        $('neighborhood').value = data.neighborhood || '';
+        $('bio').value = data.bio || '';
+      }
+    }
+  }
+
+  $('signupBtn').addEventListener('click', async () => {
+    hide('authMessage');
+    const email = $('email').value.trim(), password = $('password').value;
+    if (!email || password.length < 8) return show('authMessage', 'Saisissez un e-mail valide et un mot de passe de 8 caractères minimum.', 'error');
+    const b = $('signupBtn'); setBusy(b,true,'Création...');
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    setBusy(b,false);
+    if (error) return show('authMessage', error.message, 'error');
+    if (data.session) { show('authMessage','Compte créé. Vous pouvez maintenant compléter votre profil.','success'); await refreshSession(); }
+    else show('authMessage','Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis revenez ici et connectez-vous.','success');
+  });
+
+  $('loginBtn').addEventListener('click', async () => {
+    hide('authMessage');
+    const b = $('loginBtn'); setBusy(b,true,'Connexion...');
+    const { error } = await supabase.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
+    setBusy(b,false);
+    if (error) return show('authMessage',error.message,'error');
+    show('authMessage','Connexion réussie.','success'); await refreshSession();
+  });
+
+  $('logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); await refreshSession(); });
+  supabase.auth.onAuthStateChange(() => { refreshSession(); });
+
+  $('saveProfileBtn').addEventListener('click', async () => {
+    hide('profileMessage');
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return show('profileMessage','Veuillez vous reconnecter.','error');
+    const payload = {
+      id:user.id, full_name:$('fullName').value.trim(), phone:$('phone').value.trim(),
+      trade:$('trade').value, experience_years:Number($('experience').value || 0),
+      city:$('city').value.trim(), neighborhood:$('neighborhood').value.trim() || null,
+      bio:$('bio').value.trim() || null
+    };
+    if (!payload.full_name || !payload.phone || !payload.trade || !payload.city) return show('profileMessage','Remplissez au minimum le nom, le téléphone, le métier et la ville.','error');
+    const b=$('saveProfileBtn'); setBusy(b,true,'Enregistrement...');
+    const { error } = await supabase.from('artisans').upsert(payload,{onConflict:'id'});
+    setBusy(b,false);
+    if (error) return show('profileMessage',error.message,'error');
+    show('profileMessage','Profil enregistré. Il sera visible publiquement après validation.','success');
+  });
+
+  $('uploadDocBtn').addEventListener('click', async () => {
+    hide('documentMessage');
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return show('documentMessage','Veuillez vous reconnecter.','error');
+    const file=$('documentFile').files[0];
+    if (!file) return show('documentMessage','Choisissez d’abord un fichier.','error');
+    const allowed=['image/jpeg','image/png','application/pdf'];
+    if (!allowed.includes(file.type) || file.size > 10*1024*1024) return show('documentMessage','Format non accepté ou fichier supérieur à 10 Mo. Utilisez JPG, PNG ou PDF.','error');
+    const ext = file.name.split('.').pop().toLowerCase();
+    const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
+    const b=$('uploadDocBtn'); setBusy(b,true,'Envoi...');
+    const { error: uploadError } = await supabase.storage.from('artisan-documents').upload(path,file,{contentType:file.type,upsert:false});
+    if (uploadError) { setBusy(b,false); return show('documentMessage',uploadError.message,'error'); }
+    const { error: rowError } = await supabase.from('artisan_documents').insert({
+      artisan_id:user.id, document_type:$('documentType').value, file_path:path
+    });
+    setBusy(b,false);
+    if (rowError) {
+      await supabase.storage.from('artisan-documents').remove([path]);
+      return show('documentMessage','Le fichier a été envoyé mais son enregistrement a échoué : '+rowError.message,'error');
+    }
+    $('documentFile').value='';
+    show('documentMessage','Document envoyé dans votre espace privé.','success');
+  });
+
+  async function searchArtisans() {
+    hide('searchMessage'); $('results').innerHTML='';
+    const trade=$('searchTrade').value, city=$('searchCity').value.trim();
+    let query=supabase.from('artisans').select('id,full_name,phone,trade,experience_years,city,neighborhood,bio').eq('status','approved').order('full_name');
+    if (trade) query=query.eq('trade',trade);
+    if (city) query=query.ilike('city','%'+city.replace(/[%_,]/g,' ')+'%');
+    const { data,error }=await query.limit(50);
+    if(error) return show('searchMessage','La recherche a échoué : '+error.message,'error');
+    if(!data || data.length===0) return show('searchMessage','Aucun artisan validé trouvé pour ces critères.','');
+    for(const a of data) {
+      const card=document.createElement('article'); card.className='artisan';
+      const title=document.createElement('h3'); title.textContent=a.full_name;
+      const tag=document.createElement('span'); tag.className='tag'; tag.textContent=a.trade;
+      const place=document.createElement('p'); place.textContent=[a.city,a.neighborhood].filter(Boolean).join(' — ');
+      const exp=document.createElement('p'); exp.textContent=(a.experience_years||0)+' année(s) d’expérience';
+      const bio=document.createElement('p'); bio.textContent=a.bio||'';
+      const contact=document.createElement('a'); contact.href='https://wa.me/'+a.phone.replace(/\D/g,''); contact.target='_blank'; contact.rel='noopener'; contact.textContent='Contacter sur WhatsApp';
+      card.append(title,tag,place,exp,bio,contact); $('results').append(card);
+    }
+  }
+  $('searchBtn').addEventListener('click',searchArtisans);
+  refreshSession();
+</script>
+</body>
+</html>
